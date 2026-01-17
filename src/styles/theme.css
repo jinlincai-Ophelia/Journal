@@ -1,0 +1,183 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --font-sans: 'Lato', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  /* French Style - Light Theme (Warm/Cream/Navy) */
+  --background: #FDFBF7; /* Warm Cream / Antique Paper */
+  --foreground: #1B1F3B; /* Deep Navy */
+  
+  --card: #FFFFFF;
+  --card-foreground: #1B1F3B;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #1B1F3B;
+  
+  --primary: #1B1F3B; /* Navy */
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #F1F0EB; /* Soft Beige/Grey */
+  --secondary-foreground: #1B1F3B;
+  
+  --muted: #EBE9E4;
+  --muted-foreground: #64748B;
+  
+  --accent: #E0E7FF; /* Light Indigo */
+  --accent-foreground: #1B1F3B;
+  
+  --destructive: #BE123C; /* Rose Red */
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E2E8F0;
+  --input: transparent;
+  --input-background: #FFFFFF;
+  --switch-background: #cbd5e1;
+  
+  --ring: #1B1F3B;
+  
+  --radius: 0.5rem; /* Slightly sharper corners for elegance */
+
+  /* Charts */
+  --chart-1: #1B1F3B;
+  --chart-2: #BE123C;
+  --chart-3: #D97706;
+  --chart-4: #059669;
+  --chart-5: #64748B;
+
+  --sidebar: #FDFBF7;
+  --sidebar-foreground: #1B1F3B;
+  --sidebar-primary: #1B1F3B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F0EB;
+  --sidebar-accent-foreground: #1B1F3B;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #1B1F3B;
+
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+}
+
+.dark {
+  /* French Style - Dark Theme (Deep Navy/Gold/Cream) */
+  --background: #0B0F19; /* Very Dark Navy */
+  --foreground: #FDFBF7; /* Cream Text */
+  
+  --card: #111827; /* Darker Navy/Slate */
+  --card-foreground: #FDFBF7;
+  
+  --popover: #111827;
+  --popover-foreground: #FDFBF7;
+  
+  --primary: #FDFBF7;
+  --primary-foreground: #0B0F19;
+  
+  --secondary: #1F2937;
+  --secondary-foreground: #FDFBF7;
+  
+  --muted: #1F2937;
+  --muted-foreground: #94A3B8;
+  
+  --accent: #1E293B;
+  --accent-foreground: #FDFBF7;
+  
+  --destructive: #9F1239;
+  --destructive-foreground: #FDFBF7;
+  
+  --border: #1E293B;
+  --input: #1E293B;
+  
+  --ring: #FDFBF7;
+  
+  --chart-1: #FDFBF7;
+  --chart-2: #F43F5E;
+  --chart-3: #FBBF24;
+  --chart-4: #34D399;
+  --chart-5: #94A3B8;
+
+  --sidebar: #0B0F19;
+  --sidebar-foreground: #FDFBF7;
+  --sidebar-primary: #FDFBF7;
+  --sidebar-primary-foreground: #0B0F19;
+  --sidebar-accent: #1F2937;
+  --sidebar-accent-foreground: #FDFBF7;
+  --sidebar-border: #1E293B;
+  --sidebar-ring: #FDFBF7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  /* Elegant Typography */
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em; /* Tighter tracking for elegance */
+  }
+
+  h1 {
+    font-size: 2.5rem; /* Larger */
+    font-weight: 700;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+}
